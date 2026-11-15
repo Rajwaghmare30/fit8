@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fit8: 8-week home workout</title>
+<meta name="theme-color" content="#2A4B88">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fit8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{--bg:#2A4B88;--card:#33589A;--ink:#fff;--mut:#E4EBF8;--acc:#CF3F36;--on:#fff;--ok:#fff;--line:rgba(255,255,255,.25);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+h1{font:700 40px/1.05 "Barlow Condensed","Arial Narrow",system-ui,sans-serif;margin:2px 0 0}
+.sub{color:var(--mut);margin:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.streak{text-align:center;color:#fff;background:var(--acc);border-radius:10px;padding:8px 14px;font-size:14px;line-height:1.1}
+.streak b{display:block;font:700 56px/0.9 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff}
+.tabs{display:flex;gap:6px;margin:18px 0 12px}
+.tabs button{flex:1;padding:8px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 14px Barlow,system-ui,sans-serif}
+.tabs button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h2{font:700 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 8px}
+.ex{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ex:first-of-type{border-top:0}
+.ex input{width:24px;height:24px;accent-color:var(--ok);flex:none}
+.ex span{flex:1}.ex em{font-style:normal;font-weight:600;color:#fff}
+.ex.d span{text-decoration:line-through;color:var(--mut);opacity:.55}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.row button,#done{border:0;border-radius:10px;padding:12px 14px;font:600 15px Barlow,system-ui,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#tm{margin-left:auto;font:700 32px "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;min-width:64px;text-align:right}
+#done{width:100%;background:var(--acc);color:var(--on);border-color:var(--acc);font-size:17px;margin-bottom:12px}
+#done.on{background:#fff;border-color:#fff;color:#2A4B88}
+.q{font-size:17px;margin:14px 2px 18px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;justify-items:center}
+.grid i{font-style:normal;font-size:12px;color:var(--mut)}
+.grid b{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.grid b.r{width:10px;height:10px;margin:6px 0;border-width:0;background:var(--line)}
+.grid b.p{background:var(--line);border-color:var(--line);opacity:.5}
+.grid b.x{background:var(--ok);border-color:var(--ok)}
+.grid b.t{background:var(--acc);border-color:#fff}
+.card ul{margin:0;padding-left:20px}.card li{margin:4px 0}
+.note{color:var(--mut);font-size:14px}
+details{border-top:1px solid var(--line);padding:8px 0}details:first-of-type{border-top:0}summary{font-weight:600}details ul{margin:6px 0 0}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div><p class="sub" id="wk"></p><h1 id="ttl"></h1></div><div class="streak"><b id="st">0</b>day streak</div></div>
+<nav class="tabs" id="tabs"></nav>
+<section class="card" id="card"></section>
+<div class="row"><button onclick="rest(30)">Rest 30s</button><button onclick="rest(60)">Rest 60s</button><button onclick="rest(90)">Rest 90s</button><span id="tm"></span></div>
+<button id="done"></button>
+<p class="q" id="q"></p>
+<section class="card"><h2>Your 8 weeks</h2><div class="grid" id="grid"></div></section>
+<section class="card"><h2>My day</h2>
+<details open><summary>College days (from 23 Nov)</summary><ul><li>6:00 wake up, water. Workout 6:00 to 6:40</li><li>6:50 bath, breakfast. 7:30 leave</li><li>11:30 eat a proper meal before college</li><li>3:30 snack: banana, peanuts, boiled egg</li><li>9:30 home, dinner with protein</li><li>10:00 stretch, plan tomorrow. 10:30 sleep</li></ul></details>
+<details><summary>Holiday days (16 and 17 Nov)</summary><ul><li>Wake up, water, breakfast. 8:30 leave</li><li>1:00 lunch at office</li><li>7:00 home, snack. 7:45 workout (35 min)</li><li>9:00 dinner. 10:30 sleep</li></ul></details>
+<details><summary>18 to 21 Nov (free 1 to 4 PM)</summary><ul><li>Wake up, water, breakfast, leave for office</li><li>12:30 home. 1:00 lunch</li><li>2:30 workout (35 min), then rest</li><li>3:15 bath, snack. 4:00 leave</li><li>9:30 home, dinner. 10:30 sleep</li></ul></details></section>
+<section class="card"><h2>Your workout alarms</h2>
+<ul><li>Mon 16, Tue 17: 7:45 PM, after you reach home</li><li>Wed 18 to Sat 21: 2:30 PM, before you leave at 4</li><li>Sundays from 22 Nov: 8:00 AM at the park</li><li>Mon, Tue, Thu, Fri, Sat from 23 Nov: 6:00 AM</li><li>10:30 PM: sleep alarm, every day</li></ul>
+<p class="note">Alarms are in your Calendar and Clock apps. Wednesday is a rest day.</p></section>
+<section class="card"><h2>Simple rules</h2>
+<ul><li>Warm up 5 min first: arm circles, hip circles, jumping jacks.</li><li>Stop each set 1–2 reps before you fail. Good form first.</li><li>Rest 60 seconds between sets.</li><li>Eat protein every day: eggs, dal, paneer, chicken, soy, milk.</li><li>Drink 2.5–3 litres of water. Sleep 7–8 hours.</li><li>Sharp pain? Stop and rest. See a doctor if it stays.</li></ul></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const PH=["Weeks 1–2","Weeks 3–4","Weeks 5–6","Weeks 7–8"];
+const PLAN={
+1:{n:"Push + Core",ex:[["Push-ups",["3×8","3×12","4×12","4×15"]],["Wide push-ups",["2×8","3×8","3×10","3×12"]],["Pike push-ups",["2×6","3×6","3×8","3×10"]],["Diamond push-ups (knees ok)",["2×5","3×5","3×8","3×10"]],["Plank",["3×20s","3×30s","3×40s","3×50s"]],["Lying leg raises",["2×8","3×8","3×10","3×12"]]]},
+2:{n:"Legs",ex:[["Squats",["3×12","3×15","4×15","4×20"]],["Reverse lunges (each leg)",["2×8","3×8","3×10","3×12"]],["Glute bridges",["3×12","3×15","3×15","4×15"]],["Wall sit",["2×20s","3×30s","3×40s","3×50s"]],["Jump squats",["2×6","2×8","3×8","3×10"]],["Calf raises",["3×15","3×20","3×20","4×20"]]]},
+3:{n:"Rest day",ex:[["Easy walk",["20 min","20 min","25 min","25 min"]],["Full-body stretching",["10 min","10 min","10 min","10 min"]]]},
+4:{n:"Full body",ex:[["Squats",["3×12","3×15","4×15","4×20"]],["Push-ups",["3×8","3×12","4×12","4×15"]],["Reverse lunges (each leg)",["2×8","3×8","3×10","3×12"]],["Mountain climbers",["3×20","3×30","4×30","4×40"]],["Burpees",["2×5","2×8","3×8","3×10"]],["Plank",["3×20s","3×30s","3×40s","3×50s"]]]},
+5:{n:"Cardio + Abs",ex:[["Jumping jacks",["3×30s","3×40s","4×40s","4×45s"]],["High knees",["3×30s","3×30s","4×30s","4×40s"]],["Bicycle crunches",["3×15","3×20","3×25","4×25"]],["Lying leg raises",["2×8","3×8","3×10","3×12"]],["Plank",["3×20s","3×30s","3×40s","3×50s"]],["Russian twists",["2×16","3×16","3×20","3×24"]]]},
+6:{n:"Light day",ex:[["Brisk walk or easy jog",["30 min","30 min","35 min","35 min"]],["Full-body stretching",["10 min","10 min","10 min","10 min"]],["Push-ups (easy)",["2×8","2×10","2×12","2×15"]]]},
+0:{n:"Park pull day",ex:[["Pull-ups (leave 1 rep in the tank)",["3×max","3×max","4×max","4×max"]],["Chin-ups",["2×max","2×max","3×max","3×max"]],["Dead hang",["3×20s","3×25s","3×30s","3×40s"]],["Push-ups",["3×10","3×12","4×12","4×15"]],["Hanging knee raises",["2×6","3×6","3×8","3×10"]],["Easy jog",["10 min","10 min","10 min","10 min"]]]}
+};
+const Q=["Small steps every day beat big plans.","You don’t need a gym. You need to show up.","Do it tired. Do it anyway.","Today’s reps are next month’s strength.","Discipline is a promise you keep to yourself.","Nobody feels ready. Start the timer.","One more rep is how it grows.","Your future self is watching. Make him proud.","Done is better than perfect.","Rest is part of the plan, not a break from it."];
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ORD=[1,2,3,4,5,6,0],TL=["M","T","W","T","F","S","S"];
+let S={start:"2026-11-16",done:{},chk:{}};
+try{const r=localStorage.getItem("fit8");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("fit8",JSON.stringify(S))}catch(e){}};
+const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const [sy,sm,sd]=S.start.split("-").map(Number);
+const start=new Date(sy,sm-1,sd),today=new Date();today.setHours(0,0,0,0);
+const off=Math.round((today-start)/864e5);
+const wk=Math.min(8,Math.max(1,Math.floor(off/7)+1)),ph=Math.min(3,Math.floor((wk-1)/2));
+let sel=today.getDay(),tm=null;
+function rest(s){clearInterval(tm);let t=s;const b=$("#tm");b.textContent=t+"s";tm=setInterval(()=>{t--;b.textContent=t>0?t+"s":"Go!";if(t<=0){clearInterval(tm);try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}}},1000)}
+function streak(){let n=0;const d=new Date(today);for(let i=0;i<60;i++){if(S.done[ds(d)])n++;else if(i>0&&d.getDay()!==3)break;d.setDate(d.getDate()-1)}return n}
+function render(){
+ const p=PLAN[sel],isT=sel===today.getDay(),k=ds(today);
+ $("#wk").textContent=off<0?"Plan starts Monday 16 Nov":off>55?"Plan complete":"Week "+wk+" of 8, "+PH[ph];
+ $("#ttl").textContent=(isT?"Today: ":DN[sel]+": ")+p.n;
+ $("#tabs").innerHTML=ORD.map(d=>`<button class="${d===sel?"on":""}" onclick="sel=${d};render()">${DN[d]}</button>`).join("");
+ $("#card").innerHTML="<h2>"+p.n+"</h2>"+p.ex.map((e,i)=>{const c=isT&&S.chk[k+"-"+i];return `<label class="ex ${c?"d":""}">${isT?`<input type="checkbox" ${c?"checked":""} onchange="tick(${i},this.checked)">`:""}<span>${e[0]}</span><em>${e[1][ph]}</em></label>`}).join("");
+ const dn=S.done[k];const b=$("#done");b.className=dn?"on":"";b.textContent=dn?"Done today. Great work!":"Mark today as done";
+ $("#st").textContent=streak();
+ $("#q").textContent="“"+Q[((off%Q.length)+Q.length)%Q.length]+"”";
+ let g=TL.map(x=>`<i>${x}</i>`).join("");
+ for(let i=0;i<56;i++){const d=new Date(start);d.setDate(d.getDate()+i);const key=ds(d);let c="";
+  if(S.done[key])c="x";else if(d.getDay()===3)c="r";else if(d<today)c="p";
+  if(+d===+today)c+=" t";g+=`<b class="${c}"></b>`}
+ $("#grid").innerHTML=g;
+}
+function tick(i,v){S.chk[ds(today)+"-"+i]=v;save();render()}
+$("#done").onclick=()=>{const k=ds(today);S.done[k]=!S.done[k];save();render()};
+render();
+</script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
